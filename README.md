@@ -22,7 +22,16 @@ The shop already runs on a manual notebook system that both the owner and staff 
 
 ---
 
-## 2. Who the Tool Is Built For
+## 2. Project Demonstration
+
+The following video demonstrates the main features of KiranaCare, including the dashboard, product expiry alerts, product batch management, rat-damage tracking, milk complaint tracking, and monthly loss reports.
+
+**Project Demo Video:** [Watch KiranaCare Demonstration](https://drive.google.com/file/d/1OaqNRszjGcI8O5Ujav4IMAgnIMndghN4/view?usp=sharing)
+
+**Note:** The rat-damage and milk complaint records shown in the video are demonstration data created for testing. They are not actual losses reported by Gupta Kirana Store.
+
+---
+## 3. Who the Tool Is Built For
 
 - **Small kirana shop owners** who want a simple, low-effort way to check upcoming expiry dates and see recorded stock losses.
 - **Shop staff** who already help track day-to-day issues (such as damaged packets) and report them to the owner.
@@ -31,7 +40,7 @@ It intentionally avoids heavy ERP features like GST billing, user accounts, or m
 
 ---
 
-## 3. Main Features
+## 4. Main Features
 
 All features listed below exist directly in [app.py](app.py) and [templates/index.html](templates/index.html):
 
@@ -85,7 +94,7 @@ Located in the **Monthly Reports and Analytics** section (`#monthly-reports`, re
 
 ---
 
-## 4. Technologies Used
+## 5. Technologies Used
 
 - **Backend:** Python 3.12 (tested on `3.12.9`), Flask (`3.1.3` installed in `venv`)
 - **Database:** SQLite (`sqlite3` from Python's standard library), stored locally in `kirana.db`
@@ -97,7 +106,7 @@ Connection handling in `app.py` uses a `@contextmanager` wrapper (`get_db()`) th
 
 ---
 
-## 5. Project Folder Structure
+## 6. Project Folder Structure
 
 ```text
 FireAI/
@@ -120,7 +129,7 @@ FireAI/
 
 ---
 
-## 6. Installation Instructions for Windows
+## 7. Installation Instructions for Windows
 
 Make sure **Python 3** is installed on your Windows machine, then open PowerShell inside the project folder (`FireAI`):
 
@@ -142,7 +151,7 @@ Make sure **Python 3** is installed on your Windows machine, then open PowerShel
 
 ---
 
-## 7. How to Run the Flask Application
+## 8. How to Run the Flask Application
 
 With the virtual environment activated:
 
@@ -166,7 +175,7 @@ Press `Ctrl + C` in the terminal to stop the server.
 
 ---
 
-## 8. How `data.csv` Is Used and Imported into SQLite
+## 9. How `data.csv` Is Used and Imported into SQLite
 
 When `app.py` starts, `initialize_database()` automatically creates four SQLite tables in `kirana.db` if they do not already exist:
 
@@ -186,7 +195,7 @@ When `app.py` starts, `initialize_database()` automatically creates four SQLite 
 
 ---
 
-## 9. Actual Sample Output (From the Existing Database)
+## 10. Actual Sample Output (From the Existing Database)
 
 The values below were read directly from the existing `kirana.db` on **31 December 2026** and contain **only real collected product data** (no test records):
 
@@ -216,7 +225,7 @@ The values below were read directly from the existing `kirana.db` on **31 Decemb
 
 ---
 
-## 10. Screenshots
+## 11. Screenshots
 
 Fieldwork photographs already present in the repository:
 - Shop exterior: [img/fieldwork_shop_exterior.jpg](img/fieldwork_shop_exterior.jpg)
@@ -224,7 +233,7 @@ Fieldwork photographs already present in the repository:
 
 ---
 
-## 11. What the Application Gets Wrong / Limitations
+## 12. What the Application Gets Wrong / Limitations
 
 Being honest about the current limits of this prototype:
 
@@ -241,7 +250,7 @@ Being honest about the current limits of this prototype:
 
 ---
 
-## 12. Future Improvements
+## 13. Future Improvements
 
 - Add an **edit option** for milk complaints (especially updating `Pending` → `Verified` or `Not Verified` without deleting and re-entering) and damage records.
 - Optionally link rat-damage entries to `product_batches` so stock quantities can be reduced automatically when needed.
@@ -254,6 +263,6 @@ Being honest about the current limits of this prototype:
 
 ---
 
-## 13. Fieldwork Acknowledgement
+## 14. Fieldwork Acknowledgement
 
 Thank you to **Suresh Gupta**, owner of **Gupta Kirana Store, Mandawali, Delhi**, and the **shop staff** for generously sharing their time, explaining their manual notebook workflow, and allowing physical observation of the 20 product entries recorded in [data.csv](data.csv) and the shop photographs referenced in [fieldwork.md](fieldwork.md). No customer names, phone numbers, or private credit records were collected.
