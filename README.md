@@ -234,7 +234,7 @@ Being honest about the current limits of this prototype:
 4. **No login or staff/owner permissions:** Anyone opening the local web page can add or delete entries, even though fieldwork showed the owner makes final decisions while staff handle routine entries.
 5. **No product-level expiry cost or barcode/photo input:** Expiry alerts track quantity and date only, not unit cost of expiring stock.
 6. **Manual data entry required:** Every batch, damage event, and complaint must be typed in, which can still be hard during busy shop hours.
-7. **Single-device local Flask app:** Runs with `app.run(debug=True)` and a hardcoded local `app.secret_key` (`kirana-care-local-secret`), which is only suitable for local student/development use—not public hosting.
+7. **Single-device local Flask app:** Debug mode is disabled by default (enabled only when `FLASK_DEBUG` is explicitly set to `1`, `true`, or `yes`). When the `SECRET_KEY` environment variable is not configured, a random secret key is generated on startup, so sessions may not persist across restarts; configure a persistent `SECRET_KEY` environment variable for stable sessions. It is still intended for local student/development use—not public hosting.
 8. **CDN dependency:** Bootstrap 5.3.3 and Chart.js 4.4.4 load from `cdn.jsdelivr.net`, so an internet connection is needed for full styling and chart rendering.
 9. **No backups or exports:** There is no CSV/PDF export or automatic database backup button.
 10. **Expiry reminders do not guarantee product safety:** Damaged packaging, improper storage, or heat can spoil products before the printed expiry date; the dashboard explicitly reminds users to check physical labels.
@@ -250,7 +250,7 @@ Being honest about the current limits of this prototype:
 - Bundle Bootstrap and Chart.js locally so the dashboard and charts work completely offline.
 - Add unit cost / estimated value at risk for upcoming-expiry batches.
 - Support quick search or filtering in the **Product Batch Management** table as the number of entries grows.
-- Disable Flask `debug=True` and load `SECRET_KEY` from an environment variable before any shared deployment.
+- Configure a persistent `SECRET_KEY` environment variable before deployment so user sessions remain stable across application restarts.
 
 ---
 

@@ -1,5 +1,7 @@
 
 from flask import Flask, render_template, request, redirect, url_for, flash
+import os
+import secrets
 import sqlite3
 import csv
 from pathlib import Path
@@ -8,7 +10,7 @@ from contextlib import contextmanager
 from datetime import date, timedelta
 
 app = Flask(__name__)
-app.secret_key = "kirana-care-local-secret"
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 BASE_DIR = Path(__file__).parent
 DB_FILE = BASE_DIR / "kirana.db"
@@ -605,4 +607,7 @@ def delete_milk_complaint(record_id):
 initialize_database()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    debug_mode = os.environ.get("FLASK_DEBUG", "").lower() in (
+        "1", "true", "yes"
+    )
+    app.run(debug=debug_mode)
