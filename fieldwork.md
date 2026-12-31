@@ -9,8 +9,9 @@
 - Role: Shop Owner
 - Business Experience: Approximately 10 years
 - Other Person Interviewed: Shop Staff
-- Visit Date: 30/12/2026
-- Visit Duration: 20 min 
+- Visit Date: 31/12/2026
+- Visit Sessions: Morning and evening
+- Visit Duration: Approximately 20 minutes (for the interview/observation session)
 
 ## 2. Shop Observations
 
@@ -84,10 +85,17 @@ I noticed that staff members can handle several routine activities
 without waiting for the owner, but important decisions such as
 placing dealer orders and making final payments remain with the owner.
 
-## 6. Photos
+## 6. Fieldwork Photographs
 
-- Photo 1: [Add actual shop photo and timestamp]
-- Photo 2: [Add actual shop photo and timestamp]
+### Photo 1: Shop Exterior
+- File: `img/fieldwork_shop_exterior.jpg`
+- Capture Date: 31 December 2026
+- Capture Time: 4:55 PM
+
+### Photo 2: Shop Interior
+- File: `img/fieldwork_shop_interior.jpg`
+- Capture Date: 31 December 2026
+- Capture Time: 4:57 PM
 
 ## 7. Fieldwork Conclusion
 
@@ -97,8 +105,8 @@ A new application should not replace the entire system or create additional work
 
 ## 8. Product Data Collection
 
-I collected information about 20 actual product entries from the shop. The collected information includes product names, pack sizes, available quantities and printed expiry dates.
+I collected information about 20 actual product entries available in the shop. The collected information includes product names, pack sizes, available quantities and printed expiry dates.
 
-The information was recorded by observing the products available in the shop. These entries are stored in `data.csv` and will be used to test the expiry-alert functionality of the application.
+I recorded these details by physically observing the products in the shop. The collected entries are stored in `data.csv` and are used by the application to generate expiry alerts.
 
 No customer names, phone numbers or private credit records were collected.

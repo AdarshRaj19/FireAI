@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KiranaCare - Shop Dashboard</title>
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23212529'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='18' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
@@ -13,9 +15,14 @@
 </head>
 
 <body>
-<nav class="navbar navbar-dark bg-dark px-4">
+<nav class="navbar navbar-dark bg-dark px-3 px-sm-4">
     <a class="navbar-brand fw-bold" href="/">KiranaCare</a>
-    <span class="text-white">Shop Management System</span>
+    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
+        <a href="#monthly-reports" class="text-white-50 text-decoration-none small">
+            Monthly Reports
+        </a>
+        <span class="text-white small">Shop Management System</span>
+    </div>
 </nav>
 
 <div class="container py-4">
@@ -67,7 +74,7 @@
             <div class="card summary-card">
                 <div class="card-body">
                     <p>Upcoming Alerts</p>
-                    <h2 class="text-warning">{{ summary.upcoming }}</h2>
+                    <h2 class="text-amber">{{ summary.upcoming }}</h2>
                 </div>
             </div>
         </div>
@@ -79,33 +86,33 @@
 
             <form action="{{ url_for('add_product') }}" method="POST">
                 <div class="row g-3">
-                    <div class="col-md-4">
+                    <div class="col-12 col-md-6 col-lg-3">
                         <label class="form-label">Product Name</label>
                         <input type="text" name="product_name"
                                class="form-control" required>
                     </div>
 
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-3 col-lg-2">
                         <label class="form-label">Pack Size</label>
                         <input type="text" name="pack_size"
                                class="form-control" placeholder="100 g" required>
                     </div>
 
-                    <div class="col-md-2">
+                    <div class="col-6 col-md-3 col-lg-2">
                         <label class="form-label">Quantity</label>
                         <input type="number" name="quantity"
                                class="form-control" min="0" required>
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-12 col-md-8 col-lg-3">
                         <label class="form-label">Expiry Date</label>
                         <input type="date" name="expiry_date"
                                class="form-control" required>
                     </div>
 
-                    <div class="col-md-1 d-flex align-items-end">
-                        <button type="submit" class="btn btn-primary w-100">
-                            Add
+                    <div class="col-12 col-md-4 col-lg-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100 text-nowrap">
+                            Add Batch
                         </button>
                     </div>
                 </div>
@@ -136,8 +143,8 @@
                         {% for p in alerts %}
                         <tr>
                             <td>{{ p.product_name }}</td>
-                            <td>{{ p.quantity }} {{ p.pack_size }}</td>
-                            <td>{{ p.display_expiry }}</td>
+                            <td class="text-nowrap">{{ p.quantity }} {{ p.pack_size }}</td>
+                            <td class="text-nowrap">{{ p.display_expiry }}</td>
                             <td>
                                 {% if p.days_left < 0 %}
                                     Expired
@@ -207,7 +214,7 @@
                                     </button>
                                 </form>
                             </td>
-                            <td>{{ p.display_expiry }}</td>
+                            <td class="text-nowrap">{{ p.display_expiry }}</td>
                             <td>{{ p.status }}</td>
                             <td>
                                 <form action="{{ url_for('delete_product', batch_id=p.id) }}"
@@ -242,31 +249,31 @@
 
         <form action="{{ url_for('add_damage') }}" method="POST">
             <div class="row g-3">
-                <div class="col-md-4">
+                <div class="col-12 col-lg-4">
                     <label class="form-label">Product Name</label>
                     <input type="text" name="product_name"
                            class="form-control" required>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-6 col-md-3 col-lg-2">
                     <label class="form-label">Damaged Quantity</label>
                     <input type="number" name="damaged_quantity"
                            class="form-control" min="1" required>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-6 col-md-3 col-lg-2">
                     <label class="form-label">Unusable Quantity</label>
                     <input type="number" name="unusable_quantity"
                            class="form-control" min="0" required>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-6 col-md-3 col-lg-2">
                     <label class="form-label">Unit Cost (₹)</label>
                     <input type="number" name="unit_cost"
                            class="form-control" min="0" step="0.01" required>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-6 col-md-3 col-lg-2">
                     <label class="form-label">Dealer Recovery (₹)</label>
                     <input type="number" name="dealer_recovery"
                            class="form-control" min="0" step="0.01"
@@ -314,7 +321,7 @@
                 <tbody>
                     {% for item in damage_records %}
                     <tr>
-                        <td>{{ item.incident_date }}</td>
+                        <td class="text-nowrap">{{ item.incident_date }}</td>
                         <td>{{ item.product_name }}</td>
                         <td>{{ item.damaged_quantity }}</td>
                         <td>{{ item.unusable_quantity }}</td>
@@ -358,19 +365,19 @@
 
         <form action="{{ url_for('add_milk_complaint') }}" method="POST">
             <div class="row g-3">
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                     <label class="form-label">Complaint Date</label>
                     <input type="date" name="complaint_date"
                            class="form-control" required>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-6 col-sm-6 col-md-4 col-lg-2">
                     <label class="form-label">Quantity (packs)</label>
                     <input type="number" name="quantity"
                            class="form-control" min="1" required>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-6 col-sm-6 col-md-4 col-lg-2">
                     <label class="form-label">Resolution</label>
                     <select name="resolution" class="form-select" required>
                         <option value="Refund">Refund</option>
@@ -379,14 +386,14 @@
                     </select>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-6 col-sm-6 col-md-6 col-lg-2">
                     <label class="form-label">Actual Cost (₹)</label>
                     <input type="number" name="amount"
                            class="form-control" min="0" step="0.01"
                            value="0" required>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-6 col-sm-6 col-md-6 col-lg-3">
                     <label class="form-label">Verification Status</label>
                     <select name="status" class="form-select" required>
                         <option value="Pending">Pending</option>
@@ -395,15 +402,15 @@
                     </select>
                 </div>
 
-                <div class="col-md-10">
+                <div class="col-12 col-md-8 col-lg-9">
                     <label class="form-label">Notes</label>
                     <input type="text" name="notes"
                            class="form-control"
                            placeholder="Optional complaint details">
                 </div>
 
-                <div class="col-md-2 d-flex align-items-end">
-                    <button class="btn btn-primary w-100" type="submit">
+                <div class="col-12 col-md-4 col-lg-3 d-flex align-items-end">
+                    <button class="btn btn-primary w-100 text-nowrap" type="submit">
                         Save Complaint
                     </button>
                 </div>
@@ -428,7 +435,7 @@
                 <tbody>
                     {% for item in milk_complaints %}
                     <tr>
-                        <td>{{ item.complaint_date }}</td>
+                        <td class="text-nowrap">{{ item.complaint_date }}</td>
                         <td>{{ item.quantity }}</td>
                         <td>{{ item.resolution }}</td>
                         <td>₹{{ "%.2f"|format(item.amount) }}</td>
@@ -478,7 +485,7 @@
                 <div class="summary-card card">
                     <div class="card-body">
                         <p>Verified Milk Complaint Cost</p>
-                        <h3 class="text-warning">
+                        <h3 class="text-amber">
                             ₹{{ "%.2f"|format(loss_summary.milk) }}
                         </h3>
                     </div>
@@ -506,6 +513,278 @@
     </div>
 </div>
 
+<!-- MONTHLY REPORTS AND ANALYTICS -->
+<div class="card mt-4 mb-4" id="monthly-reports">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+                <h4 class="mb-1">Monthly Reports and Analytics</h4>
+                <p class="text-muted mb-0">
+                    Showing <strong>{{ report.period_label }}</strong>:
+                    {{ report.display_start }} to {{ report.display_end }}
+                </p>
+            </div>
+
+            <div class="btn-group" role="group" aria-label="Quick date filters">
+                <a href="{{ url_for('dashboard', report_filter='current_month') }}#monthly-reports"
+                   class="btn btn-sm {% if report.active_filter == 'current_month' %}btn-dark{% else %}btn-outline-dark{% endif %}">
+                    Current Month
+                </a>
+                <a href="{{ url_for('dashboard', report_filter='previous_month') }}#monthly-reports"
+                   class="btn btn-sm {% if report.active_filter == 'previous_month' %}btn-dark{% else %}btn-outline-dark{% endif %}">
+                    Previous Month
+                </a>
+            </div>
+        </div>
+
+        <form method="GET"
+              action="{{ url_for('dashboard') }}#monthly-reports"
+              class="row g-2 align-items-end mb-3">
+            <input type="hidden" name="report_filter" value="custom">
+
+            <div class="col-md-4 col-sm-6">
+                <label for="report-start-date" class="form-label small mb-1">
+                    Custom Start Date
+                </label>
+                <input type="date"
+                       id="report-start-date"
+                       name="start_date"
+                       value="{{ report.start_date }}"
+                       class="form-control form-control-sm"
+                       required>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <label for="report-end-date" class="form-label small mb-1">
+                    Custom End Date
+                </label>
+                <input type="date"
+                       id="report-end-date"
+                       name="end_date"
+                       value="{{ report.end_date }}"
+                       class="form-control form-control-sm"
+                       required>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+                <button type="submit" class="btn btn-sm btn-primary me-1">
+                    Apply Custom Range
+                </button>
+                <a href="{{ url_for('dashboard', report_filter='current_month') }}#monthly-reports"
+                   class="btn btn-sm btn-outline-secondary">
+                    Reset
+                </a>
+            </div>
+        </form>
+
+        {% if report.error %}
+        <div class="alert alert-warning py-2 small" role="alert">
+            {{ report.error }}
+        </div>
+        {% endif %}
+
+        <!-- FOUR SUMMARY CARDS -->
+        <div class="row g-3 mb-3">
+            <div class="col-md-6 col-lg-3">
+                <div class="summary-card card">
+                    <div class="card-body">
+                        <p class="small">Rat-Damage Gross Loss</p>
+                        <h3 class="text-danger mb-1">
+                            ₹{{ "%.2f"|format(report.summary.gross_damage_loss) }}
+                        </h3>
+                        <span class="small text-muted">
+                            Net after recovery:
+                            ₹{{ "%.2f"|format(report.summary.net_damage_loss) }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="summary-card card">
+                    <div class="card-body">
+                        <p class="small">Dealer Recovery</p>
+                        <h3 class="text-success mb-1">
+                            ₹{{ "%.2f"|format(report.summary.dealer_recovery) }}
+                        </h3>
+                        <span class="small text-muted">
+                            Deducted from loss, not counted as loss
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="summary-card card">
+                    <div class="card-body">
+                        <p class="small">Verified Milk Complaint Cost</p>
+                        <h3 class="text-amber mb-1">
+                            ₹{{ "%.2f"|format(report.summary.verified_milk_loss) }}
+                        </h3>
+                        <span class="small text-muted">
+                            {{ report.summary.verified_milk_count }} verified
+                            complaint{{ '' if report.summary.verified_milk_count == 1 else 's' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="summary-card card">
+                    <div class="card-body">
+                        <p class="small">Overall Recorded Loss</p>
+                        <h3 class="text-primary mb-1">
+                            ₹{{ "%.2f"|format(report.summary.total_loss) }}
+                        </h3>
+                        <span class="small text-muted">
+                            Net rat damage + verified milk
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if report.summary.unverified_milk_count > 0 %}
+        <div class="alert alert-light border small py-2 mb-3">
+            <strong>Excluded from confirmed loss:</strong>
+            Pending ({{ report.summary.pending_milk_count }}):
+            ₹{{ "%.2f"|format(report.summary.pending_milk_amount) }}
+            |
+            Not Verified ({{ report.summary.not_verified_milk_count }}):
+            ₹{{ "%.2f"|format(report.summary.not_verified_milk_amount) }}
+        </div>
+        {% endif %}
+
+        <!-- CHARTS -->
+        <div class="row g-3 mb-4">
+            <div class="col-lg-6">
+                <div class="card border h-100">
+                    <div class="card-body">
+                        <h6 class="card-title mb-3">Monthly Total Loss (₹)</h6>
+                        {% if report.charts.has_total_data %}
+                            <div class="chart-container">
+                                <canvas id="monthlyTotalLossChart"></canvas>
+                            </div>
+                        {% else %}
+                            <div class="chart-empty-state">
+                                No confirmed loss data available to chart for the selected date range.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card border h-100">
+                    <div class="card-body">
+                        <h6 class="card-title mb-3">Rat-Damage vs Milk Complaint Costs (₹)</h6>
+                        {% if report.charts.has_compare_data %}
+                            <div class="chart-container">
+                                <canvas id="lossComparisonChart"></canvas>
+                            </div>
+                        {% else %}
+                            <div class="chart-empty-state">
+                                No confirmed rat-damage or verified milk loss data available for comparison in this period.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card border">
+                    <div class="card-body">
+                        <h6 class="card-title mb-3">Monthly Loss Trend (₹)</h6>
+                        {% if report.charts.has_trend_data %}
+                            <div class="chart-container chart-container-wide">
+                                <canvas id="monthlyTrendChart"></canvas>
+                            </div>
+                        {% else %}
+                            <div class="chart-empty-state">
+                                Not enough monthly data to show a trend. Select a date range covering at least two months with recorded loss data.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DETAILED MONTHLY TABLE -->
+        <h5 class="mb-2">Monthly Loss Breakdown</h5>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Damage Entries</th>
+                        <th>Rat Gross Loss</th>
+                        <th>Dealer Recovery</th>
+                        <th>Net Rat Loss</th>
+                        <th>Verified Milk Loss</th>
+                        <th>Pending / Not Verified</th>
+                        <th>Total Net Loss</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in report.monthly_rows %}
+                    <tr>
+                        <td class="fw-semibold">{{ m.month_label }}</td>
+                        <td>{{ m.damage_count }}</td>
+                        <td>₹{{ "%.2f"|format(m.gross_damage_loss) }}</td>
+                        <td class="text-success">₹{{ "%.2f"|format(m.dealer_recovery) }}</td>
+                        <td>₹{{ "%.2f"|format(m.net_damage_loss) }}</td>
+                        <td>₹{{ "%.2f"|format(m.verified_milk_loss) }}</td>
+                        <td class="text-muted">
+                            ₹{{ "%.2f"|format(m.unverified_milk_amount) }}
+                            <span class="small">
+                                ({{ m.pending_milk_count + m.not_verified_milk_count }})
+                            </span>
+                        </td>
+                        <td class="fw-bold text-primary">
+                            ₹{{ "%.2f"|format(m.total_loss) }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-3">
+                            No damage or milk complaint records found for this date range.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                {% if report.monthly_rows %}
+                <tfoot>
+                    <tr class="table-light fw-bold">
+                        <td>Total</td>
+                        <td>{{ report.summary.damage_count }}</td>
+                        <td>₹{{ "%.2f"|format(report.summary.gross_damage_loss) }}</td>
+                        <td class="text-success">₹{{ "%.2f"|format(report.summary.dealer_recovery) }}</td>
+                        <td>₹{{ "%.2f"|format(report.summary.net_damage_loss) }}</td>
+                        <td>₹{{ "%.2f"|format(report.summary.verified_milk_loss) }}</td>
+                        <td class="text-muted">
+                            ₹{{ "%.2f"|format(report.summary.unverified_milk_amount) }}
+                            <span class="small fw-normal">
+                                ({{ report.summary.unverified_milk_count }})
+                            </span>
+                        </td>
+                        <td class="text-primary">
+                            ₹{{ "%.2f"|format(report.summary.total_loss) }}
+                        </td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </div>
+
+        <p class="small text-muted mt-3 mb-0">
+            Rat-damage gross loss = unusable quantity × unit cost.
+            Net rat-damage loss = gross loss − dealer recovery.
+            Pending and not-verified milk complaints are shown separately and
+            excluded from confirmed loss totals.
+        </p>
+    </div>
+</div>
+
     <p class="text-muted small mt-4">
         Always verify product labels and remove expired or unsafe products
         from sale. Expiry reminders do not guarantee product safety.
@@ -514,6 +793,153 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js">
+</script>
+<script id="report-chart-data" type="application/json">{{ report.charts | tojson }}</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dataEl = document.getElementById("report-chart-data");
+    if (!dataEl || typeof Chart === "undefined") {
+        return;
+    }
+
+    const chartData = JSON.parse(dataEl.textContent);
+    const formatRupees = (value) => "₹" + Number(value).toFixed(2);
+
+    const totalCanvas = document.getElementById("monthlyTotalLossChart");
+    if (totalCanvas && chartData.has_total_data) {
+        new Chart(totalCanvas, {
+            type: "bar",
+            data: {
+                labels: chartData.labels,
+                datasets: [{
+                    label: "Monthly Total Net Loss (₹)",
+                    data: chartData.monthly_totals,
+                    backgroundColor: "rgba(13, 110, 253, 0.75)",
+                    borderColor: "rgba(13, 110, 253, 1)",
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => ctx.dataset.label + ": " + formatRupees(ctx.parsed.y)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: (val) => formatRupees(val) }
+                    }
+                }
+            }
+        });
+    }
+
+    const compareCanvas = document.getElementById("lossComparisonChart");
+    if (compareCanvas && chartData.has_compare_data) {
+        new Chart(compareCanvas, {
+            type: "bar",
+            data: {
+                labels: ["Net Rat-Damage Loss", "Verified Milk Loss"],
+                datasets: [{
+                    label: "Confirmed Loss (₹)",
+                    data: [
+                        chartData.compare_damage_net,
+                        chartData.compare_milk_verified
+                    ],
+                    backgroundColor: [
+                        "rgba(220, 53, 69, 0.75)",
+                        "rgba(255, 193, 7, 0.85)"
+                    ],
+                    borderColor: [
+                        "rgba(220, 53, 69, 1)",
+                        "rgba(255, 193, 7, 1)"
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => formatRupees(ctx.parsed.y)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: (val) => formatRupees(val) }
+                    }
+                }
+            }
+        });
+    }
+
+    const trendCanvas = document.getElementById("monthlyTrendChart");
+    if (trendCanvas && chartData.has_trend_data) {
+        new Chart(trendCanvas, {
+            type: "line",
+            data: {
+                labels: chartData.labels,
+                datasets: [
+                    {
+                        label: "Total Net Loss",
+                        data: chartData.monthly_totals,
+                        borderColor: "rgba(13, 110, 253, 1)",
+                        backgroundColor: "rgba(13, 110, 253, 0.12)",
+                        fill: true,
+                        tension: 0.25
+                    },
+                    {
+                        label: "Net Rat-Damage Loss",
+                        data: chartData.monthly_damage_net,
+                        borderColor: "rgba(220, 53, 69, 1)",
+                        backgroundColor: "transparent",
+                        borderDash: [5, 5],
+                        tension: 0.25
+                    },
+                    {
+                        label: "Verified Milk Loss",
+                        data: chartData.monthly_milk_verified,
+                        borderColor: "rgba(255, 193, 7, 1)",
+                        backgroundColor: "transparent",
+                        borderDash: [5, 5],
+                        tension: 0.25
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => ctx.dataset.label + ": " + formatRupees(ctx.parsed.y)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: (val) => formatRupees(val) }
+                    }
+                }
+            }
+        });
+    }
+});
 </script>
 </body>
 </html>
