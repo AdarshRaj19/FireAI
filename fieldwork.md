@@ -52,6 +52,16 @@ During busy periods, the owner and staff worked together to serve customers and 
 
 During quieter periods, they had more time to complete detailed notebook entries and discuss their working process.
 
+### F. Customer Credit Records and Staff Permissions
+
+The shop maintains a separate notebook page for each customer who purchases products on credit.
+
+Each page contains the customer's name, transaction dates and purchase amounts. Sometimes, the owner also records product details such as dal, rice and flour along with the amount. However, some entries contain only the date and total amount without individual product details.
+
+The owner explained that staff members can add entries to an existing customer's page. However, creating a new customer page is generally handled by the owner. Staff members can create a new page when the owner is present, but they cannot create one independently when the owner is absent.
+
+I also observed that the shop uses a manual notebook rather than a digital system for maintaining these records.
+
 ## 3. Shopkeeper's Statements
 
 1. The owner explained that most shop records, including dealer bills and customer credit entries, are maintained manually in notebooks.
@@ -84,3 +94,11 @@ placing dealer orders and making final payments remain with the owner.
 The shop already has a manual working system that both the owner and staff understand.
 
 A new application should not replace the entire system or create additional work. It should focus on recording important stock losses and providing useful expiry alerts with minimum manual entry.
+
+## 8. Product Data Collection
+
+I collected information about 20 actual product entries from the shop. The collected information includes product names, pack sizes, available quantities and printed expiry dates.
+
+The information was recorded by observing the products available in the shop. These entries are stored in `data.csv` and will be used to test the expiry-alert functionality of the application.
+
+No customer names, phone numbers or private credit records were collected.
