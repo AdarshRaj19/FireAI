@@ -232,6 +232,280 @@
         </div>
     </div>
 
+<!-- DAMAGE AND LOSS MANAGEMENT -->
+<div class="card mt-4">
+    <div class="card-body">
+        <h4>Rat Damage Records</h4>
+        <p class="text-muted">
+            Record damaged products and calculate the actual financial loss.
+        </p>
+
+        <form action="{{ url_for('add_damage') }}" method="POST">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" name="product_name"
+                           class="form-control" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Damaged Quantity</label>
+                    <input type="number" name="damaged_quantity"
+                           class="form-control" min="1" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Unusable Quantity</label>
+                    <input type="number" name="unusable_quantity"
+                           class="form-control" min="0" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Unit Cost (₹)</label>
+                    <input type="number" name="unit_cost"
+                           class="form-control" min="0" step="0.01" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Dealer Recovery (₹)</label>
+                    <input type="number" name="dealer_recovery"
+                           class="form-control" min="0" step="0.01"
+                           value="0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Incident Date</label>
+                    <input type="date" name="incident_date"
+                           class="form-control" required>
+                </div>
+
+                <div class="col-md-8">
+                    <label class="form-label">Notes</label>
+                    <input type="text" name="notes"
+                           class="form-control"
+                           placeholder="Optional damage details">
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-danger" type="submit">
+                        Save Damage Record
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <hr>
+
+        <h5>Recorded Damage</h5>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Damaged</th>
+                        <th>Unusable</th>
+                        <th>Gross Loss</th>
+                        <th>Recovery</th>
+                        <th>Net Loss</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in damage_records %}
+                    <tr>
+                        <td>{{ item.incident_date }}</td>
+                        <td>{{ item.product_name }}</td>
+                        <td>{{ item.damaged_quantity }}</td>
+                        <td>{{ item.unusable_quantity }}</td>
+                        <td>₹{{ "%.2f"|format(item.gross_loss) }}</td>
+                        <td>₹{{ "%.2f"|format(item.dealer_recovery) }}</td>
+                        <td class="text-danger fw-bold">
+                            ₹{{ "%.2f"|format(item.net_loss) }}
+                        </td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('delete_damage', record_id=item.id) }}"
+                                  onsubmit="return confirm('Delete this damage record?');">
+                                <button class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">
+                            No damage records yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<!-- MILK CUSTOMER COMPLAINTS -->
+<div class="card mt-4">
+    <div class="card-body">
+        <h4>Milk Customer Complaints</h4>
+        <p class="text-muted">
+            Record customer-reported milk complaints and their resolution.
+            A complaint is not automatically a verified product defect.
+        </p>
+
+        <form action="{{ url_for('add_milk_complaint') }}" method="POST">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Complaint Date</label>
+                    <input type="date" name="complaint_date"
+                           class="form-control" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Quantity (packs)</label>
+                    <input type="number" name="quantity"
+                           class="form-control" min="1" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Resolution</label>
+                    <select name="resolution" class="form-select" required>
+                        <option value="Refund">Refund</option>
+                        <option value="Replacement">Replacement</option>
+                        <option value="None">No resolution yet</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Actual Cost (₹)</label>
+                    <input type="number" name="amount"
+                           class="form-control" min="0" step="0.01"
+                           value="0" required>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Verification Status</label>
+                    <select name="status" class="form-select" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Verified">Verified</option>
+                        <option value="Not Verified">Not Verified</option>
+                    </select>
+                </div>
+
+                <div class="col-md-10">
+                    <label class="form-label">Notes</label>
+                    <input type="text" name="notes"
+                           class="form-control"
+                           placeholder="Optional complaint details">
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-primary w-100" type="submit">
+                        Save Complaint
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <hr>
+
+        <h5>Complaint History</h5>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Quantity</th>
+                        <th>Resolution</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in milk_complaints %}
+                    <tr>
+                        <td>{{ item.complaint_date }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.resolution }}</td>
+                        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+                        <td>{{ item.status }}</td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('delete_milk_complaint', record_id=item.id) }}"
+                                  onsubmit="return confirm('Delete this complaint?');">
+                                <button class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            No milk complaints recorded yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<!-- LOSS SUMMARY -->
+<div class="card mt-4 mb-4">
+    <div class="card-body">
+        <h4>Recorded Financial Loss Summary</h4>
+
+        <div class="row g-3 mt-1">
+            <div class="col-md-4">
+                <div class="summary-card card">
+                    <div class="card-body">
+                        <p>Net Rat Damage Loss</p>
+                        <h3 class="text-danger">
+                            ₹{{ "%.2f"|format(loss_summary.damage) }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="summary-card card">
+                    <div class="card-body">
+                        <p>Verified Milk Complaint Cost</p>
+                        <h3 class="text-warning">
+                            ₹{{ "%.2f"|format(loss_summary.milk) }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="summary-card card">
+                    <div class="card-body">
+                        <p>Total Recorded Loss</p>
+                        <h3 class="text-primary">
+                            ₹{{ "%.2f"|format(loss_summary.total) }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="small text-muted mt-3 mb-0">
+            Only recorded costs are included. Pending and unverified
+            milk complaints are excluded from verified milk loss.
+            This summary covers recorded damage and milk costs,
+            not all possible shop losses.
+        </p>
+    </div>
+</div>
+
     <p class="text-muted small mt-4">
         Always verify product labels and remove expired or unsafe products
         from sale. Expiry reminders do not guarantee product safety.
