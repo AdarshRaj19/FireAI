@@ -1,6 +1,6 @@
 # Kirana Shop Loss Tracker
 
-**Person:** Gupta Kirana Store, kirana shop owner, Mandawali (about 10 years)
+**Person:** Shop owner of Gupta Kirana Store, Mandawali (about 10 years in business)
 
 ## Problem
 
@@ -12,13 +12,25 @@
 
 ## Existing solutions
 
-1. **Vyapar:** It supports batch tracking, expiry-date entry, an expiring-stock dashboard widget and expiry reports. Expiry information has to be entered for the relevant stock. [Add what the shopkeeper actually said after showing or explaining Vyapar to him.]
+1. **Vyapar:** It supports batch tracking, expiry-date entry,
+   an expiring-stock dashboard widget and expiry reports.
+   However, the shopkeeper said he does not want to spend
+   extra time on complicated processes or repeated data entry.
+   He prefers a simple tool that provides useful information
+   without adding extra work.
 
    Website: https://vyaparapp.in/
 
-2. **Zoho Inventory:** It supports batch tracking and expiry dates. Batch tracking is available only on certain paid plans. [After checking the plan and discussing it with the shopkeeper, explain whether the cost and workflow suit this shop.]
+2. **Zoho Inventory:** It supports batch tracking and expiry dates.
+   Batch tracking is available on certain paid plans.
+   The shopkeeper prefers to avoid complicated processes and
+   additional work, so a detailed inventory system may not
+   suit his working style.
 
    Website: https://www.zoho.com/inventory/
+
+   The shopkeeper has not tested these applications. His main concern
+   is avoiding complicated processes and repeated data entry.
 
 ## Sources I read
 
