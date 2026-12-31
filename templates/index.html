@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KiranaCare - Shop Dashboard</title>
     <link rel="icon" type="image/svg+xml"
-          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23212529'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='18' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='18' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
     <link rel="stylesheet"
@@ -15,120 +18,189 @@
 </head>
 
 <body>
-<nav class="navbar navbar-dark bg-dark px-3 px-sm-4">
-    <a class="navbar-brand fw-bold" href="/">KiranaCare</a>
-    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
-        <a href="#monthly-reports" class="text-white-50 text-decoration-none small">
-            Monthly Reports
+<nav class="navbar navbar-dark kc-navbar sticky-top px-3 px-sm-4 py-2">
+    <div class="container px-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <a class="navbar-brand d-flex align-items-center gap-2 m-0 p-0" href="/">
+            <span class="kc-brand-badge">K</span>
+            <span class="fw-bold kc-brand-text text-white">KiranaCare</span>
         </a>
-        <span class="text-white small">Shop Management System</span>
+
+        <div class="kc-nav-links d-flex align-items-center gap-1">
+            <a href="#expiry-alerts" class="kc-nav-link">Alerts</a>
+            <a href="#batch-management" class="kc-nav-link">Batches</a>
+            <a href="#damage-records" class="kc-nav-link">Damage</a>
+            <a href="#milk-complaints" class="kc-nav-link">Milk</a>
+            <a href="#monthly-reports" class="kc-nav-link"><span class="d-none d-sm-inline">Monthly </span>Reports</a>
+        </div>
     </div>
 </nav>
 
-<div class="container py-4">
+<main class="container py-4">
 
-    <div class="mb-4">
-        <h2>Shop Dashboard</h2>
-        <p class="text-muted">Product expiry overview | {{ today }}</p>
+    <!-- HERO HEADER -->
+    <div class="kc-hero mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 position-relative" style="z-index: 1;">
+            <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="kc-hero-date">Today: {{ today }}</span>
+                    <span class="kc-hero-date">Gupta Kirana Store Loss Tracker</span>
+                </div>
+                <h1 class="kc-hero-title mb-1">Shop Dashboard</h1>
+                <p class="kc-hero-sub mb-0">
+                    Track product expiry alerts, rat-damage losses, milk complaints, and monthly financial summaries in one simple view.
+                </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="#add-batch" class="btn btn-light btn-sm px-3 py-2 text-dark">
+                    + Add Product Batch
+                </a>
+                <a href="#monthly-reports" class="btn btn-outline-light btn-sm px-3 py-2">
+                    View Reports
+                </a>
+            </div>
+        </div>
     </div>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
-            <div class="alert alert-{{ category }} alert-dismissible fade show">
+            <div class="alert alert-{{ category }} kc-flash-alert alert-dismissible fade show mb-4" role="alert">
                 {{ message }}
-                <button type="button" class="btn-close"
-                        data-bs-dismiss="alert"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         {% endfor %}
     {% endwith %}
 
+    <!-- TOP SUMMARY CARDS -->
     <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card summary-card">
-                <div class="card-body">
-                    <p>Total Product Entries</p>
-                    <h2>{{ summary.total }}</h2>
+        <div class="col-6 col-md-3">
+            <div class="card summary-card accent-slate">
+                <div class="card-body d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <p>Total Product Entries</p>
+                        <h2 class="kpi-value mb-0">{{ summary.total }}</h2>
+                    </div>
+                    <span class="kc-icon-badge kc-icon-slate" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </span>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card summary-card">
-                <div class="card-body">
-                    <p>Expired Products</p>
-                    <h2 class="text-danger">{{ summary.expired }}</h2>
+        <div class="col-6 col-md-3">
+            <div class="card summary-card accent-danger">
+                <div class="card-body d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <p>Expired Products</p>
+                        <h2 class="kpi-value text-rose mb-0">{{ summary.expired }}</h2>
+                    </div>
+                    <span class="kc-icon-badge kc-icon-danger" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    </span>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card summary-card">
-                <div class="card-body">
-                    <p>Critical Alerts</p>
-                    <h2 class="text-danger">{{ summary.critical }}</h2>
+        <div class="col-6 col-md-3">
+            <div class="card summary-card accent-danger">
+                <div class="card-body d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <p>Critical Alerts</p>
+                        <h2 class="kpi-value text-rose mb-0">{{ summary.critical }}</h2>
+                    </div>
+                    <span class="kc-icon-badge kc-icon-danger" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </span>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card summary-card">
-                <div class="card-body">
-                    <p>Upcoming Alerts</p>
-                    <h2 class="text-amber">{{ summary.upcoming }}</h2>
+        <div class="col-6 col-md-3">
+            <div class="card summary-card accent-amber">
+                <div class="card-body d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <p>Upcoming Alerts</p>
+                        <h2 class="kpi-value text-amber mb-0">{{ summary.upcoming }}</h2>
+                    </div>
+                    <span class="kc-icon-badge kc-icon-amber" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="card mb-4">
-        <div class="card-body">
-            <h4>Add New Product Batch</h4>
-
-            <form action="{{ url_for('add_product') }}" method="POST">
-                <div class="row g-3">
-                    <div class="col-12 col-md-6 col-lg-3">
-                        <label class="form-label">Product Name</label>
-                        <input type="text" name="product_name"
-                               class="form-control" required>
-                    </div>
-
-                    <div class="col-6 col-md-3 col-lg-2">
-                        <label class="form-label">Pack Size</label>
-                        <input type="text" name="pack_size"
-                               class="form-control" placeholder="100 g" required>
-                    </div>
-
-                    <div class="col-6 col-md-3 col-lg-2">
-                        <label class="form-label">Quantity</label>
-                        <input type="number" name="quantity"
-                               class="form-control" min="0" required>
-                    </div>
-
-                    <div class="col-12 col-md-8 col-lg-3">
-                        <label class="form-label">Expiry Date</label>
-                        <input type="date" name="expiry_date"
-                               class="form-control" required>
-                    </div>
-
-                    <div class="col-12 col-md-4 col-lg-2 d-flex align-items-end">
-                        <button type="submit" class="btn btn-primary w-100 text-nowrap">
-                            Add Batch
-                        </button>
+    <!-- ADD NEW PRODUCT BATCH -->
+    <section class="card mb-4 kc-section" id="add-batch">
+        <div class="card-body p-3 p-md-4">
+            <div class="kc-section-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kc-icon-badge kc-icon-sm kc-icon-primary" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="kc-section-title">Add New Product Batch</h2>
+                        <p class="text-muted small mb-0">Enter stock batch details and printed expiry date.</p>
                     </div>
                 </div>
-            </form>
-        </div>
-    </div>
+            </div>
 
-    <div class="card mb-4">
-        <div class="card-body">
-            <h4>Expiry Alerts</h4>
-            <p class="text-muted">
-                Products are listed in order of their expiry dates.
-            </p>
+            <div class="kc-form-panel">
+                <form action="{{ url_for('add_product') }}" method="POST">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" name="product_name"
+                                   class="form-control" placeholder="e.g. Parle-G Biscuits" required>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <label class="form-label">Pack Size</label>
+                            <input type="text" name="pack_size"
+                                   class="form-control" placeholder="100 g" required>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" name="quantity"
+                                   class="form-control" min="0" placeholder="0" required>
+                        </div>
+
+                        <div class="col-12 col-md-8 col-lg-3">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="date" name="expiry_date"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="col-12 col-md-4 col-lg-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100 text-nowrap py-2">
+                                Add Batch
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPIRY ALERTS -->
+    <section class="card mb-4 kc-section" id="expiry-alerts">
+        <div class="card-body p-3 p-md-4">
+            <div class="kc-section-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kc-icon-badge kc-icon-sm kc-icon-amber" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="kc-section-title">Expiry Alerts</h2>
+                        <p class="text-muted small mb-0">Products nearing or past expiry, sorted earliest first.</p>
+                    </div>
+                </div>
+                <span class="kc-count-pill">{{ alerts|length }} active alert{{ '' if alerts|length == 1 else 's' }}</span>
+            </div>
 
             {% if alerts %}
-            <div class="table-responsive">
+            <div class="table-responsive rounded-3 border">
                 <table class="table table-hover align-middle">
                     <thead>
                         <tr>
@@ -142,26 +214,28 @@
                     <tbody>
                         {% for p in alerts %}
                         <tr>
-                            <td>{{ p.product_name }}</td>
-                            <td class="text-nowrap">{{ p.quantity }} {{ p.pack_size }}</td>
+                            <td class="fw-semibold">{{ p.product_name }}</td>
+                            <td class="text-nowrap">{{ p.quantity }} &times; {{ p.pack_size }}</td>
                             <td class="text-nowrap">{{ p.display_expiry }}</td>
-                            <td>
+                            <td class="text-nowrap">
                                 {% if p.days_left < 0 %}
-                                    Expired
+                                    <span class="text-rose fw-semibold">Expired</span>
                                 {% else %}
-                                    {{ p.days_left }} days
+                                    {{ p.days_left }} day{{ '' if p.days_left == 1 else 's' }}
                                 {% endif %}
                             </td>
                             <td>
-                                <span class="badge
+                                <span class="kc-badge
                                 {% if p.status == 'Expired' %}
-                                    bg-dark
-                                {% elif p.status in ['Critical', 'Urgent'] %}
-                                    bg-danger
+                                    kc-badge-expired
+                                {% elif p.status == 'Critical' %}
+                                    kc-badge-critical
+                                {% elif p.status == 'Urgent' %}
+                                    kc-badge-urgent
                                 {% elif p.status == 'Warning' %}
-                                    bg-warning text-dark
+                                    kc-badge-warning
                                 {% else %}
-                                    bg-info text-dark
+                                    kc-badge-upcoming
                                 {% endif %}">
                                     {{ p.status }}
                                 </span>
@@ -172,20 +246,31 @@
                 </table>
             </div>
             {% else %}
-                <p class="text-success">No products currently need an expiry alert.</p>
+                <div class="alert alert-success kc-flash-alert mb-0">
+                    All products are currently safe — no expiry alerts right now.
+                </div>
             {% endif %}
         </div>
-    </div>
+    </section>
 
-    <div class="card">
-        <div class="card-body">
-            <h4>Product Batch Management</h4>
-            <p class="text-muted">
-                Update available quantities or delete incorrect entries.
-            </p>
+    <!-- PRODUCT BATCH MANAGEMENT -->
+    <section class="card mb-4 kc-section" id="batch-management">
+        <div class="card-body p-3 p-md-4">
+            <div class="kc-section-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kc-icon-badge kc-icon-sm kc-icon-slate" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="kc-section-title">Product Batch Management</h2>
+                        <p class="text-muted small mb-0">Update available quantities inline or delete incorrect entries.</p>
+                    </div>
+                </div>
+                <span class="kc-count-pill">{{ products|length }} batch{{ '' if products|length == 1 else 'es' }}</span>
+            </div>
 
-            <div class="table-responsive">
-                <table class="table table-striped align-middle">
+            <div class="table-responsive rounded-3 border">
+                <table class="table table-hover align-middle">
                     <thead>
                         <tr>
                             <th>Product</th>
@@ -200,27 +285,44 @@
                     <tbody>
                     {% for p in products %}
                         <tr>
-                            <td>{{ p.product_name }}</td>
-                            <td>{{ p.pack_size }}</td>
+                            <td class="fw-semibold">{{ p.product_name }}</td>
+                            <td class="text-nowrap text-muted">{{ p.pack_size }}</td>
                             <td>
                                 <form action="{{ url_for('update_quantity', batch_id=p.id) }}"
-                                      method="POST" class="d-flex gap-1">
+                                      method="POST" class="d-flex align-items-center gap-1">
                                     <input type="number" name="quantity"
                                            value="{{ p.quantity }}"
                                            min="0" class="form-control form-control-sm"
-                                           style="width: 85px" required>
-                                    <button class="btn btn-sm btn-outline-primary">
+                                           style="width: 78px" required>
+                                    <button class="btn btn-sm btn-outline-primary text-nowrap">
                                         Save
                                     </button>
                                 </form>
                             </td>
                             <td class="text-nowrap">{{ p.display_expiry }}</td>
-                            <td>{{ p.status }}</td>
+                            <td>
+                                <span class="kc-badge
+                                {% if p.status == 'Expired' %}
+                                    kc-badge-expired
+                                {% elif p.status == 'Critical' %}
+                                    kc-badge-critical
+                                {% elif p.status == 'Urgent' %}
+                                    kc-badge-urgent
+                                {% elif p.status == 'Warning' %}
+                                    kc-badge-warning
+                                {% elif p.status == 'Upcoming' %}
+                                    kc-badge-upcoming
+                                {% else %}
+                                    kc-badge-safe
+                                {% endif %}">
+                                    {{ p.status }}
+                                </span>
+                            </td>
                             <td>
                                 <form action="{{ url_for('delete_product', batch_id=p.id) }}"
                                       method="POST"
                                       onsubmit="return confirm('Delete this batch?');">
-                                    <button class="btn btn-sm btn-outline-danger">
+                                    <button class="btn btn-sm btn-outline-danger text-nowrap">
                                         Delete
                                     </button>
                                 </form>
@@ -228,7 +330,7 @@
                         </tr>
                     {% else %}
                         <tr>
-                            <td colspan="6" class="text-center">
+                            <td colspan="6" class="text-center text-muted py-4">
                                 No product batches available.
                             </td>
                         </tr>
@@ -237,430 +339,479 @@
                 </table>
             </div>
         </div>
-    </div>
+    </section>
 
-<!-- DAMAGE AND LOSS MANAGEMENT -->
-<div class="card mt-4">
-    <div class="card-body">
-        <h4>Rat Damage Records</h4>
-        <p class="text-muted">
-            Record damaged products and calculate the actual financial loss.
-        </p>
+    <!-- DAMAGE AND LOSS MANAGEMENT -->
+    <section class="card mb-4 kc-section" id="damage-records">
+        <div class="card-body p-3 p-md-4">
+            <div class="kc-section-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kc-icon-badge kc-icon-sm kc-icon-danger" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="kc-section-title">Rat Damage Records</h2>
+                        <p class="text-muted small mb-0">Record damaged products and calculate actual net financial loss after dealer recovery.</p>
+                    </div>
+                </div>
+                <span class="kc-count-pill">{{ damage_records|length }} record{{ '' if damage_records|length == 1 else 's' }}</span>
+            </div>
 
-        <form action="{{ url_for('add_damage') }}" method="POST">
+            <div class="kc-form-panel mb-4">
+                <form action="{{ url_for('add_damage') }}" method="POST">
+                    <div class="row g-3">
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" name="product_name"
+                                   class="form-control" placeholder="e.g. Aashirvaad Atta" required>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <label class="form-label">Damaged Quantity</label>
+                            <input type="number" name="damaged_quantity"
+                                   class="form-control" min="1" required>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <label class="form-label">Unusable Quantity</label>
+                            <input type="number" name="unusable_quantity"
+                                   class="form-control" min="0" required>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <label class="form-label">Unit Cost (₹)</label>
+                            <input type="number" name="unit_cost"
+                                   class="form-control" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <label class="form-label">Dealer Recovery (₹)</label>
+                            <input type="number" name="dealer_recovery"
+                                   class="form-control" min="0" step="0.01"
+                                   value="0" required>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Incident Date</label>
+                            <input type="date" name="incident_date"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="col-12 col-md-8">
+                            <label class="form-label">Notes</label>
+                            <input type="text" name="notes"
+                                   class="form-control"
+                                   placeholder="Optional damage details">
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-danger px-4" type="submit">
+                                Save Damage Record
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <h3 class="h6 fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.04em;">Recorded Damage</h3>
+            <div class="table-responsive rounded-3 border">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Damaged</th>
+                            <th>Unusable</th>
+                            <th>Gross Loss</th>
+                            <th>Recovery</th>
+                            <th>Net Loss</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in damage_records %}
+                        <tr>
+                            <td class="text-nowrap">{{ item.incident_date }}</td>
+                            <td>
+                                <div class="fw-semibold">{{ item.product_name }}</div>
+                                {% if item.notes %}
+                                    <div class="kc-note-text">{{ item.notes }}</div>
+                                {% endif %}
+                            </td>
+                            <td>{{ item.damaged_quantity }}</td>
+                            <td>{{ item.unusable_quantity }}</td>
+                            <td class="text-nowrap">₹{{ "%.2f"|format(item.gross_loss) }}</td>
+                            <td class="text-nowrap text-emerald fw-medium">₹{{ "%.2f"|format(item.dealer_recovery) }}</td>
+                            <td class="text-nowrap text-rose fw-bold">
+                                ₹{{ "%.2f"|format(item.net_loss) }}
+                            </td>
+                            <td>
+                                <form method="POST"
+                                      action="{{ url_for('delete_damage', record_id=item.id) }}"
+                                      onsubmit="return confirm('Delete this damage record?');">
+                                    <button class="btn btn-sm btn-outline-danger text-nowrap">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                No damage records yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- MILK CUSTOMER COMPLAINTS -->
+    <section class="card mb-4 kc-section" id="milk-complaints">
+        <div class="card-body p-3 p-md-4">
+            <div class="kc-section-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kc-icon-badge kc-icon-sm kc-icon-info" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="kc-section-title">Milk Customer Complaints</h2>
+                        <p class="text-muted small mb-0">
+                            Record customer-reported milk complaints and resolution. A complaint is not automatically a verified product defect.
+                        </p>
+                    </div>
+                </div>
+                <span class="kc-count-pill">{{ milk_complaints|length }} complaint{{ '' if milk_complaints|length == 1 else 's' }}</span>
+            </div>
+
+            <div class="kc-form-panel mb-4">
+                <form action="{{ url_for('add_milk_complaint') }}" method="POST">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <label class="form-label">Complaint Date</label>
+                            <input type="date" name="complaint_date"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                            <label class="form-label">Quantity (packs)</label>
+                            <input type="number" name="quantity"
+                                   class="form-control" min="1" required>
+                        </div>
+
+                        <div class="col-6 col-sm-6 col-md-4 col-lg-2">
+                            <label class="form-label">Resolution</label>
+                            <select name="resolution" class="form-select" required>
+                                <option value="Refund">Refund</option>
+                                <option value="Replacement">Replacement</option>
+                                <option value="None">No resolution yet</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 col-sm-6 col-md-6 col-lg-2">
+                            <label class="form-label">Actual Cost (₹)</label>
+                            <input type="number" name="amount"
+                                   class="form-control" min="0" step="0.01"
+                                   value="0" required>
+                        </div>
+
+                        <div class="col-6 col-sm-6 col-md-6 col-lg-3">
+                            <label class="form-label">Verification Status</label>
+                            <select name="status" class="form-select" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Verified">Verified</option>
+                                <option value="Not Verified">Not Verified</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-8 col-lg-9">
+                            <label class="form-label">Notes</label>
+                            <input type="text" name="notes"
+                                   class="form-control"
+                                   placeholder="Optional complaint details">
+                        </div>
+
+                        <div class="col-12 col-md-4 col-lg-3 d-flex align-items-end">
+                            <button class="btn btn-primary w-100 text-nowrap py-2" type="submit">
+                                Save Complaint
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <h3 class="h6 fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.04em;">Complaint History</h3>
+            <div class="table-responsive rounded-3 border">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Quantity</th>
+                            <th>Resolution</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in milk_complaints %}
+                        <tr>
+                            <td class="text-nowrap">{{ item.complaint_date }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>
+                                <div class="fw-medium">{{ item.resolution }}</div>
+                                {% if item.notes %}
+                                    <div class="kc-note-text">{{ item.notes }}</div>
+                                {% endif %}
+                            </td>
+                            <td class="text-nowrap fw-semibold">₹{{ "%.2f"|format(item.amount) }}</td>
+                            <td>
+                                <span class="kc-badge
+                                {% if item.status == 'Verified' %}
+                                    kc-badge-verified
+                                {% elif item.status == 'Not Verified' %}
+                                    kc-badge-not-verified
+                                {% else %}
+                                    kc-badge-pending
+                                {% endif %}">
+                                    {{ item.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <form method="POST"
+                                      action="{{ url_for('delete_milk_complaint', record_id=item.id) }}"
+                                      onsubmit="return confirm('Delete this complaint?');">
+                                    <button class="btn btn-sm btn-outline-danger text-nowrap">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No milk complaints recorded yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALL-TIME LOSS SUMMARY -->
+    <section class="card mb-4 kc-section">
+        <div class="card-body p-3 p-md-4">
+            <div class="kc-section-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kc-icon-badge kc-icon-sm kc-icon-primary" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="kc-section-title">Recorded Financial Loss Summary</h2>
+                        <p class="text-muted small mb-0">All-time confirmed losses recorded across damage and verified milk complaints.</p>
+                    </div>
+                </div>
+            </div>
+
             <div class="row g-3">
-                <div class="col-12 col-lg-4">
-                    <label class="form-label">Product Name</label>
-                    <input type="text" name="product_name"
-                           class="form-control" required>
-                </div>
-
-                <div class="col-6 col-md-3 col-lg-2">
-                    <label class="form-label">Damaged Quantity</label>
-                    <input type="number" name="damaged_quantity"
-                           class="form-control" min="1" required>
-                </div>
-
-                <div class="col-6 col-md-3 col-lg-2">
-                    <label class="form-label">Unusable Quantity</label>
-                    <input type="number" name="unusable_quantity"
-                           class="form-control" min="0" required>
-                </div>
-
-                <div class="col-6 col-md-3 col-lg-2">
-                    <label class="form-label">Unit Cost (₹)</label>
-                    <input type="number" name="unit_cost"
-                           class="form-control" min="0" step="0.01" required>
-                </div>
-
-                <div class="col-6 col-md-3 col-lg-2">
-                    <label class="form-label">Dealer Recovery (₹)</label>
-                    <input type="number" name="dealer_recovery"
-                           class="form-control" min="0" step="0.01"
-                           value="0" required>
+                <div class="col-md-4">
+                    <div class="summary-card card accent-danger">
+                        <div class="card-body">
+                            <p>Net Rat Damage Loss</p>
+                            <h3 class="kpi-value text-rose mb-0">
+                                ₹{{ "%.2f"|format(loss_summary.damage) }}
+                            </h3>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="col-md-4">
-                    <label class="form-label">Incident Date</label>
-                    <input type="date" name="incident_date"
-                           class="form-control" required>
+                    <div class="summary-card card accent-amber">
+                        <div class="card-body">
+                            <p>Verified Milk Complaint Cost</p>
+                            <h3 class="kpi-value text-amber mb-0">
+                                ₹{{ "%.2f"|format(loss_summary.milk) }}
+                            </h3>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="col-md-8">
-                    <label class="form-label">Notes</label>
-                    <input type="text" name="notes"
-                           class="form-control"
-                           placeholder="Optional damage details">
-                </div>
-
-                <div class="col-12">
-                    <button class="btn btn-danger" type="submit">
-                        Save Damage Record
-                    </button>
-                </div>
-            </div>
-        </form>
-
-        <hr>
-
-        <h5>Recorded Damage</h5>
-        <div class="table-responsive">
-            <table class="table table-striped align-middle">
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Product</th>
-                        <th>Damaged</th>
-                        <th>Unusable</th>
-                        <th>Gross Loss</th>
-                        <th>Recovery</th>
-                        <th>Net Loss</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in damage_records %}
-                    <tr>
-                        <td class="text-nowrap">{{ item.incident_date }}</td>
-                        <td>{{ item.product_name }}</td>
-                        <td>{{ item.damaged_quantity }}</td>
-                        <td>{{ item.unusable_quantity }}</td>
-                        <td>₹{{ "%.2f"|format(item.gross_loss) }}</td>
-                        <td>₹{{ "%.2f"|format(item.dealer_recovery) }}</td>
-                        <td class="text-danger fw-bold">
-                            ₹{{ "%.2f"|format(item.net_loss) }}
-                        </td>
-                        <td>
-                            <form method="POST"
-                                  action="{{ url_for('delete_damage', record_id=item.id) }}"
-                                  onsubmit="return confirm('Delete this damage record?');">
-                                <button class="btn btn-sm btn-outline-danger">
-                                    Delete
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="8" class="text-center text-muted">
-                            No damage records yet.
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-
-<!-- MILK CUSTOMER COMPLAINTS -->
-<div class="card mt-4">
-    <div class="card-body">
-        <h4>Milk Customer Complaints</h4>
-        <p class="text-muted">
-            Record customer-reported milk complaints and their resolution.
-            A complaint is not automatically a verified product defect.
-        </p>
-
-        <form action="{{ url_for('add_milk_complaint') }}" method="POST">
-            <div class="row g-3">
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <label class="form-label">Complaint Date</label>
-                    <input type="date" name="complaint_date"
-                           class="form-control" required>
-                </div>
-
-                <div class="col-6 col-sm-6 col-md-4 col-lg-2">
-                    <label class="form-label">Quantity (packs)</label>
-                    <input type="number" name="quantity"
-                           class="form-control" min="1" required>
-                </div>
-
-                <div class="col-6 col-sm-6 col-md-4 col-lg-2">
-                    <label class="form-label">Resolution</label>
-                    <select name="resolution" class="form-select" required>
-                        <option value="Refund">Refund</option>
-                        <option value="Replacement">Replacement</option>
-                        <option value="None">No resolution yet</option>
-                    </select>
-                </div>
-
-                <div class="col-6 col-sm-6 col-md-6 col-lg-2">
-                    <label class="form-label">Actual Cost (₹)</label>
-                    <input type="number" name="amount"
-                           class="form-control" min="0" step="0.01"
-                           value="0" required>
-                </div>
-
-                <div class="col-6 col-sm-6 col-md-6 col-lg-3">
-                    <label class="form-label">Verification Status</label>
-                    <select name="status" class="form-select" required>
-                        <option value="Pending">Pending</option>
-                        <option value="Verified">Verified</option>
-                        <option value="Not Verified">Not Verified</option>
-                    </select>
-                </div>
-
-                <div class="col-12 col-md-8 col-lg-9">
-                    <label class="form-label">Notes</label>
-                    <input type="text" name="notes"
-                           class="form-control"
-                           placeholder="Optional complaint details">
-                </div>
-
-                <div class="col-12 col-md-4 col-lg-3 d-flex align-items-end">
-                    <button class="btn btn-primary w-100 text-nowrap" type="submit">
-                        Save Complaint
-                    </button>
-                </div>
-            </div>
-        </form>
-
-        <hr>
-
-        <h5>Complaint History</h5>
-        <div class="table-responsive">
-            <table class="table table-striped align-middle">
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Quantity</th>
-                        <th>Resolution</th>
-                        <th>Amount</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in milk_complaints %}
-                    <tr>
-                        <td class="text-nowrap">{{ item.complaint_date }}</td>
-                        <td>{{ item.quantity }}</td>
-                        <td>{{ item.resolution }}</td>
-                        <td>₹{{ "%.2f"|format(item.amount) }}</td>
-                        <td>{{ item.status }}</td>
-                        <td>
-                            <form method="POST"
-                                  action="{{ url_for('delete_milk_complaint', record_id=item.id) }}"
-                                  onsubmit="return confirm('Delete this complaint?');">
-                                <button class="btn btn-sm btn-outline-danger">
-                                    Delete
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="6" class="text-center text-muted">
-                            No milk complaints recorded yet.
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-
-<!-- LOSS SUMMARY -->
-<div class="card mt-4 mb-4">
-    <div class="card-body">
-        <h4>Recorded Financial Loss Summary</h4>
-
-        <div class="row g-3 mt-1">
-            <div class="col-md-4">
-                <div class="summary-card card">
-                    <div class="card-body">
-                        <p>Net Rat Damage Loss</p>
-                        <h3 class="text-danger">
-                            ₹{{ "%.2f"|format(loss_summary.damage) }}
-                        </h3>
+                <div class="col-md-4">
+                    <div class="summary-card card accent-primary">
+                        <div class="card-body">
+                            <p>Total Recorded Loss</p>
+                            <h3 class="kpi-value text-primary mb-0">
+                                ₹{{ "%.2f"|format(loss_summary.total) }}
+                            </h3>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-md-4">
-                <div class="summary-card card">
-                    <div class="card-body">
-                        <p>Verified Milk Complaint Cost</p>
-                        <h3 class="text-amber">
-                            ₹{{ "%.2f"|format(loss_summary.milk) }}
-                        </h3>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="summary-card card">
-                    <div class="card-body">
-                        <p>Total Recorded Loss</p>
-                        <h3 class="text-primary">
-                            ₹{{ "%.2f"|format(loss_summary.total) }}
-                        </h3>
-                    </div>
-                </div>
-            </div>
+            <p class="small text-muted mt-3 mb-0">
+                Only recorded costs are included. Pending and unverified milk complaints are excluded from verified milk loss. This summary covers recorded damage and milk costs, not all possible shop losses.
+            </p>
         </div>
+    </section>
 
-        <p class="small text-muted mt-3 mb-0">
-            Only recorded costs are included. Pending and unverified
-            milk complaints are excluded from verified milk loss.
-            This summary covers recorded damage and milk costs,
-            not all possible shop losses.
-        </p>
-    </div>
-</div>
+    <!-- MONTHLY REPORTS AND ANALYTICS -->
+    <section class="card mb-4 kc-section" id="monthly-reports">
+        <div class="card-body p-3 p-md-4">
+            <div class="kc-section-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="kc-icon-badge kc-icon-sm kc-icon-success" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="kc-section-title">Monthly Reports and Analytics</h2>
+                        <p class="text-muted small mb-0">
+                            Showing <strong>{{ report.period_label }}</strong>:
+                            {{ report.display_start }} to {{ report.display_end }}
+                        </p>
+                    </div>
+                </div>
 
-<!-- MONTHLY REPORTS AND ANALYTICS -->
-<div class="card mt-4 mb-4" id="monthly-reports">
-    <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-            <div>
-                <h4 class="mb-1">Monthly Reports and Analytics</h4>
-                <p class="text-muted mb-0">
-                    Showing <strong>{{ report.period_label }}</strong>:
-                    {{ report.display_start }} to {{ report.display_end }}
-                </p>
+                <div class="kc-filter-group" role="group" aria-label="Quick date filters">
+                    <a href="{{ url_for('dashboard', report_filter='current_month') }}#monthly-reports"
+                       class="btn {% if report.active_filter == 'current_month' %}btn-dark{% else %}btn-light text-secondary{% endif %}">
+                        Current Month
+                    </a>
+                    <a href="{{ url_for('dashboard', report_filter='previous_month') }}#monthly-reports"
+                       class="btn {% if report.active_filter == 'previous_month' %}btn-dark{% else %}btn-light text-secondary{% endif %}">
+                        Previous Month
+                    </a>
+                </div>
             </div>
 
-            <div class="btn-group" role="group" aria-label="Quick date filters">
-                <a href="{{ url_for('dashboard', report_filter='current_month') }}#monthly-reports"
-                   class="btn btn-sm {% if report.active_filter == 'current_month' %}btn-dark{% else %}btn-outline-dark{% endif %}">
-                    Current Month
-                </a>
-                <a href="{{ url_for('dashboard', report_filter='previous_month') }}#monthly-reports"
-                   class="btn btn-sm {% if report.active_filter == 'previous_month' %}btn-dark{% else %}btn-outline-dark{% endif %}">
-                    Previous Month
-                </a>
+            <div class="kc-form-panel mb-4">
+                <form method="GET"
+                      action="{{ url_for('dashboard') }}#monthly-reports"
+                      class="row g-2 align-items-end">
+                    <input type="hidden" name="report_filter" value="custom">
+
+                    <div class="col-md-4 col-sm-6">
+                        <label for="report-start-date" class="form-label mb-1">
+                            Custom Start Date
+                        </label>
+                        <input type="date"
+                               id="report-start-date"
+                               name="start_date"
+                               value="{{ report.start_date }}"
+                               class="form-control form-control-sm"
+                               required>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6">
+                        <label for="report-end-date" class="form-label mb-1">
+                            Custom End Date
+                        </label>
+                        <input type="date"
+                               id="report-end-date"
+                               name="end_date"
+                               value="{{ report.end_date }}"
+                               class="form-control form-control-sm"
+                               required>
+                    </div>
+
+                    <div class="col-md-4 col-sm-12 d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-sm btn-primary px-3">
+                            Apply Custom Range
+                        </button>
+                        <a href="{{ url_for('dashboard', report_filter='current_month') }}#monthly-reports"
+                           class="btn btn-sm btn-outline-secondary px-3">
+                            Reset
+                        </a>
+                    </div>
+                </form>
             </div>
-        </div>
 
-        <form method="GET"
-              action="{{ url_for('dashboard') }}#monthly-reports"
-              class="row g-2 align-items-end mb-3">
-            <input type="hidden" name="report_filter" value="custom">
-
-            <div class="col-md-4 col-sm-6">
-                <label for="report-start-date" class="form-label small mb-1">
-                    Custom Start Date
-                </label>
-                <input type="date"
-                       id="report-start-date"
-                       name="start_date"
-                       value="{{ report.start_date }}"
-                       class="form-control form-control-sm"
-                       required>
+            {% if report.error %}
+            <div class="alert alert-warning kc-flash-alert py-2 small mb-3" role="alert">
+                {{ report.error }}
             </div>
+            {% endif %}
 
-            <div class="col-md-4 col-sm-6">
-                <label for="report-end-date" class="form-label small mb-1">
-                    Custom End Date
-                </label>
-                <input type="date"
-                       id="report-end-date"
-                       name="end_date"
-                       value="{{ report.end_date }}"
-                       class="form-control form-control-sm"
-                       required>
-            </div>
+            <!-- FOUR REPORT SUMMARY CARDS -->
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card card accent-danger">
+                        <div class="card-body">
+                            <p>Rat-Damage Gross Loss</p>
+                            <h3 class="kpi-value text-rose mb-1">
+                                ₹{{ "%.2f"|format(report.summary.gross_damage_loss) }}
+                            </h3>
+                            <span class="small text-muted">
+                                Net after recovery:
+                                ₹{{ "%.2f"|format(report.summary.net_damage_loss) }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="col-md-4 col-sm-12">
-                <button type="submit" class="btn btn-sm btn-primary me-1">
-                    Apply Custom Range
-                </button>
-                <a href="{{ url_for('dashboard', report_filter='current_month') }}#monthly-reports"
-                   class="btn btn-sm btn-outline-secondary">
-                    Reset
-                </a>
-            </div>
-        </form>
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card card accent-success">
+                        <div class="card-body">
+                            <p>Dealer Recovery</p>
+                            <h3 class="kpi-value text-emerald mb-1">
+                                ₹{{ "%.2f"|format(report.summary.dealer_recovery) }}
+                            </h3>
+                            <span class="small text-muted">
+                                Deducted from loss, not counted as loss
+                            </span>
+                        </div>
+                    </div>
+                </div>
 
-        {% if report.error %}
-        <div class="alert alert-warning py-2 small" role="alert">
-            {{ report.error }}
-        </div>
-        {% endif %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card card accent-amber">
+                        <div class="card-body">
+                            <p>Verified Milk Complaint Cost</p>
+                            <h3 class="kpi-value text-amber mb-1">
+                                ₹{{ "%.2f"|format(report.summary.verified_milk_loss) }}
+                            </h3>
+                            <span class="small text-muted">
+                                {{ report.summary.verified_milk_count }} verified
+                                complaint{{ '' if report.summary.verified_milk_count == 1 else 's' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- FOUR SUMMARY CARDS -->
-        <div class="row g-3 mb-3">
-            <div class="col-md-6 col-lg-3">
-                <div class="summary-card card">
-                    <div class="card-body">
-                        <p class="small">Rat-Damage Gross Loss</p>
-                        <h3 class="text-danger mb-1">
-                            ₹{{ "%.2f"|format(report.summary.gross_damage_loss) }}
-                        </h3>
-                        <span class="small text-muted">
-                            Net after recovery:
-                            ₹{{ "%.2f"|format(report.summary.net_damage_loss) }}
-                        </span>
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card card accent-primary">
+                        <div class="card-body">
+                            <p>Overall Recorded Loss</p>
+                            <h3 class="kpi-value text-primary mb-1">
+                                ₹{{ "%.2f"|format(report.summary.total_loss) }}
+                            </h3>
+                            <span class="small text-muted">
+                                Net rat damage + verified milk
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3">
-                <div class="summary-card card">
-                    <div class="card-body">
-                        <p class="small">Dealer Recovery</p>
-                        <h3 class="text-success mb-1">
-                            ₹{{ "%.2f"|format(report.summary.dealer_recovery) }}
-                        </h3>
-                        <span class="small text-muted">
-                            Deducted from loss, not counted as loss
-                        </span>
-                    </div>
-                </div>
+            {% if report.summary.unverified_milk_count > 0 %}
+            <div class="kc-excluded-note mb-3">
+                <strong>Excluded from confirmed loss:</strong>
+                Pending ({{ report.summary.pending_milk_count }}):
+                ₹{{ "%.2f"|format(report.summary.pending_milk_amount) }}
+                &nbsp;|&nbsp;
+                Not Verified ({{ report.summary.not_verified_milk_count }}):
+                ₹{{ "%.2f"|format(report.summary.not_verified_milk_amount) }}
             </div>
+            {% endif %}
 
-            <div class="col-md-6 col-lg-3">
-                <div class="summary-card card">
-                    <div class="card-body">
-                        <p class="small">Verified Milk Complaint Cost</p>
-                        <h3 class="text-amber mb-1">
-                            ₹{{ "%.2f"|format(report.summary.verified_milk_loss) }}
-                        </h3>
-                        <span class="small text-muted">
-                            {{ report.summary.verified_milk_count }} verified
-                            complaint{{ '' if report.summary.verified_milk_count == 1 else 's' }}
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3">
-                <div class="summary-card card">
-                    <div class="card-body">
-                        <p class="small">Overall Recorded Loss</p>
-                        <h3 class="text-primary mb-1">
-                            ₹{{ "%.2f"|format(report.summary.total_loss) }}
-                        </h3>
-                        <span class="small text-muted">
-                            Net rat damage + verified milk
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {% if report.summary.unverified_milk_count > 0 %}
-        <div class="alert alert-light border small py-2 mb-3">
-            <strong>Excluded from confirmed loss:</strong>
-            Pending ({{ report.summary.pending_milk_count }}):
-            ₹{{ "%.2f"|format(report.summary.pending_milk_amount) }}
-            |
-            Not Verified ({{ report.summary.not_verified_milk_count }}):
-            ₹{{ "%.2f"|format(report.summary.not_verified_milk_amount) }}
-        </div>
-        {% endif %}
-
-        <!-- CHARTS -->
-        <div class="row g-3 mb-4">
-            <div class="col-lg-6">
-                <div class="card border h-100">
-                    <div class="card-body">
-                        <h6 class="card-title mb-3">Monthly Total Loss (₹)</h6>
+            <!-- CHARTS -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-6">
+                    <div class="kc-chart-card">
+                        <h3 class="kc-chart-title">Monthly Total Loss (₹)</h3>
                         {% if report.charts.has_total_data %}
                             <div class="chart-container">
                                 <canvas id="monthlyTotalLossChart"></canvas>
@@ -672,12 +823,10 @@
                         {% endif %}
                     </div>
                 </div>
-            </div>
 
-            <div class="col-lg-6">
-                <div class="card border h-100">
-                    <div class="card-body">
-                        <h6 class="card-title mb-3">Rat-Damage vs Milk Complaint Costs (₹)</h6>
+                <div class="col-lg-6">
+                    <div class="kc-chart-card">
+                        <h3 class="kc-chart-title">Rat-Damage vs Milk Complaint Costs (₹)</h3>
                         {% if report.charts.has_compare_data %}
                             <div class="chart-container">
                                 <canvas id="lossComparisonChart"></canvas>
@@ -689,12 +838,10 @@
                         {% endif %}
                     </div>
                 </div>
-            </div>
 
-            <div class="col-12">
-                <div class="card border">
-                    <div class="card-body">
-                        <h6 class="card-title mb-3">Monthly Loss Trend (₹)</h6>
+                <div class="col-12">
+                    <div class="kc-chart-card">
+                        <h3 class="kc-chart-title">Monthly Loss Trend (₹)</h3>
                         {% if report.charts.has_trend_data %}
                             <div class="chart-container chart-container-wide">
                                 <canvas id="monthlyTrendChart"></canvas>
@@ -707,90 +854,88 @@
                     </div>
                 </div>
             </div>
+
+            <!-- DETAILED MONTHLY TABLE -->
+            <h3 class="h6 fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.04em;">Monthly Loss Breakdown</h3>
+            <div class="table-responsive rounded-3 border">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Damage Entries</th>
+                            <th>Rat Gross Loss</th>
+                            <th>Dealer Recovery</th>
+                            <th>Net Rat Loss</th>
+                            <th>Verified Milk Loss</th>
+                            <th>Pending / Not Verified</th>
+                            <th>Total Net Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in report.monthly_rows %}
+                        <tr>
+                            <td class="fw-semibold text-nowrap">{{ m.month_label }}</td>
+                            <td>{{ m.damage_count }}</td>
+                            <td class="text-nowrap">₹{{ "%.2f"|format(m.gross_damage_loss) }}</td>
+                            <td class="text-nowrap text-emerald fw-medium">₹{{ "%.2f"|format(m.dealer_recovery) }}</td>
+                            <td class="text-nowrap">₹{{ "%.2f"|format(m.net_damage_loss) }}</td>
+                            <td class="text-nowrap">₹{{ "%.2f"|format(m.verified_milk_loss) }}</td>
+                            <td class="text-nowrap text-muted">
+                                ₹{{ "%.2f"|format(m.unverified_milk_amount) }}
+                                <span class="small">
+                                    ({{ m.pending_milk_count + m.not_verified_milk_count }})
+                                </span>
+                            </td>
+                            <td class="text-nowrap fw-bold text-primary">
+                                ₹{{ "%.2f"|format(m.total_loss) }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                No damage or milk complaint records found for this date range.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    {% if report.monthly_rows %}
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td>Total</td>
+                            <td>{{ report.summary.damage_count }}</td>
+                            <td class="text-nowrap">₹{{ "%.2f"|format(report.summary.gross_damage_loss) }}</td>
+                            <td class="text-nowrap text-emerald">₹{{ "%.2f"|format(report.summary.dealer_recovery) }}</td>
+                            <td class="text-nowrap">₹{{ "%.2f"|format(report.summary.net_damage_loss) }}</td>
+                            <td class="text-nowrap">₹{{ "%.2f"|format(report.summary.verified_milk_loss) }}</td>
+                            <td class="text-nowrap text-muted">
+                                ₹{{ "%.2f"|format(report.summary.unverified_milk_amount) }}
+                                <span class="small fw-normal">
+                                    ({{ report.summary.unverified_milk_count }})
+                                </span>
+                            </td>
+                            <td class="text-nowrap text-primary">
+                                ₹{{ "%.2f"|format(report.summary.total_loss) }}
+                            </td>
+                        </tr>
+                    </tfoot>
+                    {% endif %}
+                </table>
+            </div>
+
+            <p class="small text-muted mt-3 mb-0">
+                Rat-damage gross loss = unusable quantity &times; unit cost.
+                Net rat-damage loss = gross loss &minus; dealer recovery.
+                Pending and not-verified milk complaints are shown separately and excluded from confirmed loss totals.
+            </p>
         </div>
+    </section>
 
-        <!-- DETAILED MONTHLY TABLE -->
-        <h5 class="mb-2">Monthly Loss Breakdown</h5>
-        <div class="table-responsive">
-            <table class="table table-striped align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Month</th>
-                        <th>Damage Entries</th>
-                        <th>Rat Gross Loss</th>
-                        <th>Dealer Recovery</th>
-                        <th>Net Rat Loss</th>
-                        <th>Verified Milk Loss</th>
-                        <th>Pending / Not Verified</th>
-                        <th>Total Net Loss</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for m in report.monthly_rows %}
-                    <tr>
-                        <td class="fw-semibold">{{ m.month_label }}</td>
-                        <td>{{ m.damage_count }}</td>
-                        <td>₹{{ "%.2f"|format(m.gross_damage_loss) }}</td>
-                        <td class="text-success">₹{{ "%.2f"|format(m.dealer_recovery) }}</td>
-                        <td>₹{{ "%.2f"|format(m.net_damage_loss) }}</td>
-                        <td>₹{{ "%.2f"|format(m.verified_milk_loss) }}</td>
-                        <td class="text-muted">
-                            ₹{{ "%.2f"|format(m.unverified_milk_amount) }}
-                            <span class="small">
-                                ({{ m.pending_milk_count + m.not_verified_milk_count }})
-                            </span>
-                        </td>
-                        <td class="fw-bold text-primary">
-                            ₹{{ "%.2f"|format(m.total_loss) }}
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="8" class="text-center text-muted py-3">
-                            No damage or milk complaint records found for this date range.
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-                {% if report.monthly_rows %}
-                <tfoot>
-                    <tr class="table-light fw-bold">
-                        <td>Total</td>
-                        <td>{{ report.summary.damage_count }}</td>
-                        <td>₹{{ "%.2f"|format(report.summary.gross_damage_loss) }}</td>
-                        <td class="text-success">₹{{ "%.2f"|format(report.summary.dealer_recovery) }}</td>
-                        <td>₹{{ "%.2f"|format(report.summary.net_damage_loss) }}</td>
-                        <td>₹{{ "%.2f"|format(report.summary.verified_milk_loss) }}</td>
-                        <td class="text-muted">
-                            ₹{{ "%.2f"|format(report.summary.unverified_milk_amount) }}
-                            <span class="small fw-normal">
-                                ({{ report.summary.unverified_milk_count }})
-                            </span>
-                        </td>
-                        <td class="text-primary">
-                            ₹{{ "%.2f"|format(report.summary.total_loss) }}
-                        </td>
-                    </tr>
-                </tfoot>
-                {% endif %}
-            </table>
-        </div>
+    <footer class="kc-footer d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3">
+        <span>Always verify product labels and remove expired or unsafe products from sale. Expiry reminders do not guarantee product safety.</span>
+        <span class="fw-semibold text-secondary">KiranaCare</span>
+    </footer>
 
-        <p class="small text-muted mt-3 mb-0">
-            Rat-damage gross loss = unusable quantity × unit cost.
-            Net rat-damage loss = gross loss − dealer recovery.
-            Pending and not-verified milk complaints are shown separately and
-            excluded from confirmed loss totals.
-        </p>
-    </div>
-</div>
-
-    <p class="text-muted small mt-4">
-        Always verify product labels and remove expired or unsafe products
-        from sale. Expiry reminders do not guarantee product safety.
-    </p>
-
-</div>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
 </script>
@@ -804,8 +949,30 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    Chart.defaults.font.family = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+    Chart.defaults.color = "#475569";
+
     const chartData = JSON.parse(dataEl.textContent);
     const formatRupees = (value) => "₹" + Number(value).toFixed(2);
+    const tooltipBase = {
+        backgroundColor: "#0f172a",
+        titleColor: "#f8fafc",
+        bodyColor: "#e2e8f0",
+        padding: 10,
+        cornerRadius: 8,
+        displayColors: true
+    };
+    const yScale = {
+        beginAtZero: true,
+        grid: { color: "#e2e8f0", drawBorder: false },
+        border: { display: false, dash: [4, 4] },
+        ticks: { callback: (val) => formatRupees(val), padding: 6 }
+    };
+    const xScale = {
+        grid: { display: false },
+        border: { color: "#cbd5e1" },
+        ticks: { padding: 6 }
+    };
 
     const totalCanvas = document.getElementById("monthlyTotalLossChart");
     if (totalCanvas && chartData.has_total_data) {
@@ -814,30 +981,28 @@ document.addEventListener("DOMContentLoaded", function () {
             data: {
                 labels: chartData.labels,
                 datasets: [{
-                    label: "Monthly Total Net Loss (₹)",
+                    label: "Monthly Total Net Loss",
                     data: chartData.monthly_totals,
-                    backgroundColor: "rgba(13, 110, 253, 0.75)",
-                    borderColor: "rgba(13, 110, 253, 1)",
-                    borderWidth: 1,
-                    borderRadius: 4
+                    backgroundColor: "rgba(37, 99, 235, 0.85)",
+                    hoverBackgroundColor: "rgba(29, 78, 216, 1)",
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    maxBarThickness: 72
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
+                    legend: { display: false },
                     tooltip: {
+                        ...tooltipBase,
                         callbacks: {
-                            label: (ctx) => ctx.dataset.label + ": " + formatRupees(ctx.parsed.y)
+                            label: (ctx) => " " + ctx.dataset.label + ": " + formatRupees(ctx.parsed.y)
                         }
                     }
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: { callback: (val) => formatRupees(val) }
-                    }
-                }
+                scales: { x: xScale, y: yScale }
             }
         });
     }
@@ -849,21 +1014,22 @@ document.addEventListener("DOMContentLoaded", function () {
             data: {
                 labels: ["Net Rat-Damage Loss", "Verified Milk Loss"],
                 datasets: [{
-                    label: "Confirmed Loss (₹)",
+                    label: "Confirmed Loss",
                     data: [
                         chartData.compare_damage_net,
                         chartData.compare_milk_verified
                     ],
                     backgroundColor: [
-                        "rgba(220, 53, 69, 0.75)",
-                        "rgba(255, 193, 7, 0.85)"
+                        "rgba(220, 38, 38, 0.82)",
+                        "rgba(217, 119, 6, 0.85)"
                     ],
-                    borderColor: [
-                        "rgba(220, 53, 69, 1)",
-                        "rgba(255, 193, 7, 1)"
+                    hoverBackgroundColor: [
+                        "rgba(185, 28, 28, 1)",
+                        "rgba(180, 83, 9, 1)"
                     ],
-                    borderWidth: 1,
-                    borderRadius: 4
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    maxBarThickness: 96
                 }]
             },
             options: {
@@ -872,23 +1038,24 @@ document.addEventListener("DOMContentLoaded", function () {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
+                        ...tooltipBase,
                         callbacks: {
-                            label: (ctx) => formatRupees(ctx.parsed.y)
+                            label: (ctx) => " " + formatRupees(ctx.parsed.y)
                         }
                     }
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: { callback: (val) => formatRupees(val) }
-                    }
-                }
+                scales: { x: xScale, y: yScale }
             }
         });
     }
 
     const trendCanvas = document.getElementById("monthlyTrendChart");
     if (trendCanvas && chartData.has_trend_data) {
+        const ctx = trendCanvas.getContext("2d");
+        const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+        gradient.addColorStop(0, "rgba(37, 99, 235, 0.22)");
+        gradient.addColorStop(1, "rgba(37, 99, 235, 0.0)");
+
         new Chart(trendCanvas, {
             type: "line",
             data: {
@@ -897,45 +1064,57 @@ document.addEventListener("DOMContentLoaded", function () {
                     {
                         label: "Total Net Loss",
                         data: chartData.monthly_totals,
-                        borderColor: "rgba(13, 110, 253, 1)",
-                        backgroundColor: "rgba(13, 110, 253, 0.12)",
+                        borderColor: "#2563eb",
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: "#ffffff",
+                        pointBorderWidth: 2,
                         fill: true,
-                        tension: 0.25
+                        tension: 0.3
                     },
                     {
                         label: "Net Rat-Damage Loss",
                         data: chartData.monthly_damage_net,
-                        borderColor: "rgba(220, 53, 69, 1)",
+                        borderColor: "#dc2626",
                         backgroundColor: "transparent",
-                        borderDash: [5, 5],
-                        tension: 0.25
+                        borderWidth: 2,
+                        borderDash: [6, 4],
+                        pointRadius: 3.5,
+                        pointHoverRadius: 5,
+                        tension: 0.3
                     },
                     {
                         label: "Verified Milk Loss",
                         data: chartData.monthly_milk_verified,
-                        borderColor: "rgba(255, 193, 7, 1)",
+                        borderColor: "#d97706",
                         backgroundColor: "transparent",
-                        borderDash: [5, 5],
-                        tension: 0.25
+                        borderWidth: 2,
+                        borderDash: [6, 4],
+                        pointRadius: 3.5,
+                        pointHoverRadius: 5,
+                        tension: 0.3
                     }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                interaction: { mode: "index", intersect: false },
                 plugins: {
+                    legend: {
+                        position: "top",
+                        labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, padding: 20 }
+                    },
                     tooltip: {
+                        ...tooltipBase,
                         callbacks: {
-                            label: (ctx) => ctx.dataset.label + ": " + formatRupees(ctx.parsed.y)
+                            label: (ctx) => " " + ctx.dataset.label + ": " + formatRupees(ctx.parsed.y)
                         }
                     }
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: { callback: (val) => formatRupees(val) }
-                    }
-                }
+                scales: { x: xScale, y: yScale }
             }
         });
     }
